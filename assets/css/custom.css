@@ -1054,7 +1054,7 @@ svg.icon {
      AI-governance competencies, and the "Ship with AI" skills. */
   #ai { display: none !important; }
 
-  /* Career Profile: keep the identity paragraph and the AI paragraph; drop
+  /* Career Profile: keep the identity paragraph and the drones/AI paragraph; drop
      the middle one — it narrates the Zonos/SkyWest/Wilson history that the
      Experience section spells out in full right below. */
   #about .summary p:nth-of-type(2) { display: none !important; }
@@ -1062,9 +1062,9 @@ svg.icon {
   /* Education: keep the M.S. and B.S.; drop the A.S. (Pre-Engineering). */
   .education-list .item:nth-of-type(3) { display: none !important; }
 
-  /* Certifications: lead with CISSP and the AI credential; drop the
-     13-year-old entry-level forensics certs. */
-  .certifications-list .item:nth-of-type(n+3) { display: none !important; }
+  /* Certifications: lead with CISSP, FAA Part 107, and the AI credential;
+     drop the 13-year-old entry-level forensics certs. */
+  .certifications-list .item:nth-of-type(n+4) { display: none !important; }
 
   /* Single-column layout, no forced break between sidebar and main */
   .wrapper { box-shadow: none !important; border-radius: 0 !important; max-width: none !important; }
