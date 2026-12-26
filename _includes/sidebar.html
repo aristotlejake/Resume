@@ -2,10 +2,6 @@
     <div class="profile-container">
         <div class="profile-img-wrap">
             <img class="profile-img" src="{{site.baseurl}}/assets/images/{% if site.pic %}{{ site.pic }}{% else %}profile.png{% endif %}" alt="{{site.name}}" />
-            <video class="profile-video" muted playsinline loop preload="none" aria-hidden="true">
-                <source src="{{site.baseurl}}/assets/images/profile-portrait.mp4" type="video/mp4">
-                <source src="{{site.baseurl}}/assets/images/profile-portrait.webm" type="video/webm">
-            </video>
         </div>
         <h1 class="name">{{site.name}}</h1>
         <h3 class="tagline">{{site.tagline}}</h3>

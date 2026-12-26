@@ -10,7 +10,7 @@
   <circle cx="1100" cy="540" r="120" fill="none" stroke="#4fb3bf" stroke-width="3" opacity="0.25"/>
   <g font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif" fill="#ffffff">
     <text x="90" y="280" font-size="88" font-weight="700">Jake Armstrong</text>
-    <text x="90" y="350" font-size="36" font-weight="500" fill="#4fb3bf">Security &amp; Cloud Architect · DevOps Engineer</text>
+    <text x="90" y="350" font-size="36" font-weight="500" fill="#4fb3bf">Information Security Leader</text>
     <text x="90" y="500" font-size="28" font-weight="400" fill="#c9d3db">CISSP · M.S. Cybersecurity · PCI-DSS &amp; SOC 2</text>
     <text x="90" y="545" font-size="24" font-weight="400" fill="#8ea3ae">cv.jakearmstrong.me</text>
   </g>
