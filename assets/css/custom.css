@@ -985,6 +985,201 @@ svg.icon {
 .ee-threatcount--out  { opacity: 0; transform: translate(-50%, -50%) scale(1.02); }
 
 /* ======= Print ======= */
+/* ======= Click-anything layer ======= */
+/* New effects render inside one fixed, clipped layer so nothing can add a
+   scrollbar while it flies off screen. */
+.ee-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* Things that react to a click read as clickable. Sentences keep the text
+   cursor so selecting and copying still feels normal. */
+.skill-tags li,
+.interests-chips li,
+.languages-container li,
+.org-logo,
+.profile-img,
+.contact-list svg.icon,
+.sidebar-wrapper .item .degree,
+.time,
+.job-title,
+.name,
+.tagline,
+.container-block-title,
+.skill-group-title { cursor: pointer; }
+.skill-tags li,
+.interests-chips li { user-select: none; -webkit-user-select: none; }
+.org-logo, .contact-list svg.icon { transition: transform 0.15s ease; }
+.org-logo:hover, .contact-list svg.icon:hover { transform: scale(1.18); }
+
+.ee-say {
+  position: absolute;
+  max-width: min(440px, calc(100vw - 16px));
+  background: rgba(8, 14, 18, 0.94);
+  color: #e6f7f9;
+  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.4;
+  padding: 7px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(103, 208, 219, 0.5);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.ee-say--in   { opacity: 1; transform: translateY(0); }
+.ee-say--ok   { color: #6cffa8; border-color: rgba(108, 255, 168, 0.5); }
+.ee-say--deny { color: #ff8a8a; border-color: rgba(255, 138, 138, 0.55); }
+
+.ee-pop,
+.ee-fly,
+.ee-rise {
+  position: absolute;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji;
+}
+.ee-pop {
+  font-size: 18px;
+  opacity: 0;
+  animation: ee-pop-fly 1100ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes ee-pop-fly {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  100% { opacity: 0;
+         transform: translate(calc(-50% + var(--dx, 0px)),
+                              calc(-50% + var(--dy, -80px))) scale(0.8) rotate(20deg); }
+}
+.ee-fly {
+  font-size: 30px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  animation: ee-fly-x 2200ms cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+@keyframes ee-fly-x {
+  0%   { transform: translate(var(--x0), -50%); }
+  100% { transform: translate(var(--x1), calc(-50% + var(--y1, 0px))); }
+}
+.ee-rise {
+  font-size: 24px;
+  animation: ee-rise-up 1800ms cubic-bezier(0.3, 0.6, 0.3, 1) forwards;
+}
+@keyframes ee-rise-up {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  15%  { opacity: 1; transform: translate(-50%, -70%) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -260px) scale(1); }
+}
+
+.ee-ring--alert { border-color: #e63946; }
+
+.ee-flash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  animation: ee-flash-fade 450ms ease-out forwards;
+}
+@keyframes ee-flash-fade {
+  0%   { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+.ee-shake { animation: ee-shake 420ms ease-in-out; }
+@keyframes ee-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.ee-redacted,
+.ee-redacted:hover {
+  background: #111 !important;
+  border-color: #111 !important;
+  color: transparent !important;
+}
+
+.ee-mark {
+  background-image: linear-gradient(rgba(241, 196, 15, 0.35), rgba(241, 196, 15, 0.35));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  animation: ee-mark-sweep 1100ms ease-out forwards;
+}
+@keyframes ee-mark-sweep {
+  0%   { background-size: 0% 100%; }
+  45%  { background-size: 100% 100%; }
+  75%  { background-size: 100% 100%; }
+  100% { background-size: 100% 0%; }
+}
+
+.ee-hint {
+  outline: 2px dashed var(--c-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+  animation: ee-hint-pulse 550ms ease-in-out 4 alternate;
+}
+@keyframes ee-hint-pulse {
+  0%   { outline-offset: 2px; }
+  100% { outline-offset: 7px; }
+}
+
+.ee-stamp--warn {
+  color: #b7791f;
+  border-color: #b7791f;
+  background: rgba(183, 121, 31, 0.06);
+  text-shadow: none;
+  box-shadow: 0 6px 18px rgba(183, 121, 31, 0.18);
+}
+
+/* Egg tally: appears after the first find, stays out of the way. */
+.ee-hud {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9996;
+  background: rgba(8, 14, 18, 0.9);
+  color: #e6f7f9;
+  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(103, 208, 219, 0.5);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+.ee-hud:hover,
+.ee-hud:focus-visible { opacity: 1; }
+.ee-hud:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.ee-hud--bump { animation: ee-hud-bump 900ms ease-out; }
+@keyframes ee-hud-bump {
+  0%   { opacity: 1; transform: scale(1.18); }
+  60%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.6; }
+}
+
+.ee-matrix {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: rgba(8, 14, 18, 0.55);
+  transition: opacity 600ms ease;
+}
+.ee-matrix--out { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ee-say, .ee-hud, .ee-hud--bump, .ee-hint, .ee-mark { animation: none; transition: none; }
+  .ee-mark { background-size: 100% 100%; }
+}
+
 @media print {
   @page { size: Letter; margin: 0.4in; }
 
@@ -1300,6 +1495,9 @@ svg.icon {
   .ee-scanline, .ee-auth, .ee-ring, .ee-sparkle,
   .ee-year, .ee-achievement,
   .ee-threat-line, .ee-threat-dot, .ee-threat-block, .ee-threatcount { display: none !important; }
+  .ee-layer, .ee-hud, .ee-matrix { display: none !important; }
+  .ee-redacted { background: transparent !important; color: #000 !important; }
+  .ee-mark, .ee-hint, .ee-shake { animation: none !important; background-image: none !important; outline: 0 !important; }
   .ee-stampable { border-bottom: 0 !important; cursor: default !important; }
   #about .section-title svg.icon,
   #ai .section-title svg.icon,
