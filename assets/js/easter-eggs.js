@@ -725,7 +725,8 @@
     '📸': ['click.', 'flash'],
     '🎬': ['and… action!', 'burst'],
     '🚁': ['visual line of sight: maintained.', 'fly'],
-    '🧱': ['MOC: no instructions included.', 'burst:10']
+    '🧱': ['MOC: no instructions included.', 'burst:10'],
+    '🖨️': ['first layer: perfect. 14 hours to go.', 'rise']
   };
 
   var LOGOS = {
