@@ -557,6 +557,23 @@
     say(node, '💡 "hey house, lights ' + (dark ? 'off' : 'on') + '."');
   }
 
+  // The Wiz star spins like a wand flick and throws sparkles in every direction.
+  function castSpell(node) {
+    if (!reducedMotion) {
+      flagFor(node, 'ee-spell', 900);
+      var c = center(node), count = 12;
+      for (var i = 0; i < count; i++) {
+        var p = spawn('ee-pop', '✨', c.x, c.y, 1200);
+        var angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        var dist = 45 + Math.random() * 60;
+        p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        p.style.animationDelay = (i * 25) + 'ms';
+      }
+    }
+    say(node, '🪄 one flick of the wand: attack path closed.', 'ok');
+  }
+
   // Roller shade that lowers over the page, with a keypad to raise and lower
   // it. Pressing the direction it is already travelling in stops it there.
   var shadeGo = null;
@@ -855,6 +872,9 @@
       return { id: german ? 'lang-de' : 'lang-en', run: function () {
         play(n, '👋', german ? 'Hallo! Schön, dass Sie da sind.' : 'Hello! Thanks for reading this far.', 'burst:5');
       } };
+    }],
+    ['.skill-icon[src$="/wiz.png"]', function (n) {
+      return { id: 'icon-wiz', run: castSpell };
     }],
     ['.skill-tags li, .sidebar-wrapper .item .degree', function (n) {
       return fromRule(matchRule(label(n)), 'chip', function () { play(n, '✨', 'noted.', 'burst'); });
