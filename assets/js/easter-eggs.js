@@ -738,6 +738,8 @@
     adot: ['🌵', 'the Grand Canyon State.', 'burst'],
     isc2: ['🛡️', '', 'stamp:CERTIFIED ✓'],
     proofpoint: ['🤖', 'agent identity: verified.', 'rings'],
+    faa: ['🛫', 'LAANC authorization: approved.', 'fly:ltr'],
+    lutron: ['💡', 'scene: "all on". fade time: 2s.', 'flash'],
     exterro: ['🔍', 'image acquired. hashes match.', 'scan']
   };
 
