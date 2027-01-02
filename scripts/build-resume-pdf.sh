@@ -33,11 +33,14 @@ if [[ "${1:-}" == "--live" ]]; then
   echo "Rendering from live URL: $TARGET_URL"
 else
   echo "Building site with Docker (jekyll/jekyll:4.2.2)..."
+  # The image ships without OpenSSL headers, and github-pages pulls in the
+  # openssl gem (via jekyll-remote-theme), which compiles a native extension.
+  # Install the headers first or the first `bundle install` fails.
   docker run --rm \
     --volume "$REPO_ROOT":/srv/jekyll \
     --volume "$REPO_ROOT/.bundle-cache":/usr/local/bundle \
     jekyll/jekyll:4.2.2 \
-    jekyll build --quiet
+    sh -c 'apk add --no-cache --quiet openssl-dev && jekyll build --quiet'
 
   if [[ ! -f "_site/index.html" ]]; then
     echo "jekyll build did not produce _site/index.html" >&2
