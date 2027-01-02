@@ -557,6 +557,81 @@
     say(node, '💡 "hey house, lights ' + (dark ? 'off' : 'on') + '."');
   }
 
+  // Roller shade that lowers over the page, with a keypad to raise and lower
+  // it. Pressing the direction it is already travelling in stops it there.
+  var shadeGo = null;
+  function shade() {
+    if (shadeGo) { shadeGo(1); return; }
+    var panel = el('div', 'ee-shade');
+    panel.setAttribute('aria-hidden', 'true');
+    var pad = el('div', 'ee-keypad');
+    pad.setAttribute('role', 'group');
+    pad.setAttribute('aria-label', 'Shade controls');
+    var status = el('div', 'ee-keypad-status');
+    status.setAttribute('aria-live', 'polite');
+    var pos = 0, target = 0, raf = 0, last = 0, idle = 0;
+
+    function paint() {
+      panel.style.transform = 'translateY(' + ((pos - 1) * 100) + '%)';
+      panel.style.visibility = pos > 0 ? 'visible' : 'hidden';
+    }
+    function remove() {
+      document.removeEventListener('keydown', onKey);
+      panel.remove();
+      pad.remove();
+      shadeGo = null;
+    }
+    function settle() {
+      raf = 0;
+      status.textContent = pos <= 0 ? 'open' : pos >= 1 ? 'closed' : Math.round(pos * 100) + '% closed';
+      // Fully raised and left alone: put the keypad away.
+      if (pos <= 0) idle = setTimeout(remove, 2500);
+    }
+    function step(now) {
+      // The first frame only sets the clock, so travel is never negative.
+      var travel = last ? Math.min(64, now - last) / 2200 : 0;
+      last = now;
+      pos = target > pos ? Math.min(target, pos + travel) : Math.max(target, pos - travel);
+      paint();
+      if (pos === target) settle(); else raf = requestAnimationFrame(step);
+    }
+    function go(to, canStop) {
+      clearTimeout(idle);
+      if (canStop && raf && to === target) to = pos;
+      target = to;
+      if (reducedMotion) pos = target;
+      if (pos === target) {
+        cancelAnimationFrame(raf);
+        paint();
+        settle();
+        return;
+      }
+      status.textContent = target > pos ? 'closing…' : 'opening…';
+      if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+    }
+    function button(text, name, to) {
+      var b = el('button', 'ee-keypad-btn');
+      b.type = 'button';
+      b.textContent = text;
+      b.setAttribute('aria-label', name);
+      b.addEventListener('click', function () { go(to, true); });
+      pad.appendChild(b);
+      return b;
+    }
+    function onKey(e) { if (e.key === 'Escape') go(0); }
+
+    var up = button('▲', 'Raise shade', 0);
+    button('▼', 'Lower shade', 1);
+    pad.appendChild(status);
+    paint();
+    document.body.appendChild(panel);
+    document.body.appendChild(pad);
+    document.addEventListener('keydown', onKey);
+    shadeGo = go;
+    up.focus({ preventScroll: true });
+    go(1);
+  }
+
   // Name scrambles like ciphertext, then resolves left to right.
   var decrypting = false;
   function decrypt(node) {
@@ -592,6 +667,8 @@
       stampOn(node, arg, /PROGRESS/.test(arg) ? 'warn' : '');
     } else if (kind === 'redact') {
       flagFor(node, 'ee-redacted', 1500);
+    } else if (kind === 'shade') {
+      shade();
     } else if (kind === 'deny') {
       tone = 'deny';
       if (!reducedMotion) flagFor(node, 'ee-shake', 450);
@@ -739,7 +816,7 @@
     isc2: ['🛡️', '', 'stamp:CERTIFIED ✓'],
     proofpoint: ['🤖', 'agent identity: verified.', 'rings'],
     faa: ['🛫', 'LAANC authorization: approved.', 'fly:ltr'],
-    lutron: ['💡', 'scene: "all on". fade time: 2s.', 'flash'],
+    lutron: ['🪟', '', 'shade'],
     exterro: ['🔍', 'image acquired. hashes match.', 'scan']
   };
 

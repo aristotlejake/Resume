@@ -1089,6 +1089,65 @@ svg.icon {
   100% { opacity: 0; }
 }
 
+/* Lutron logo: a roller shade that lowers over the page, with a keypad. */
+.ee-shade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 10001;
+  transform: translateY(-100%);
+  background-color: #d8d2c4;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 3px);
+  border-bottom: 14px solid #8d8778;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+}
+.ee-keypad {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10002;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px 8px;
+  background: #f4f4f2;
+  border: 1px solid #c9c9c4;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.ee-keypad-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #bdbdb8;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ee-keypad-btn:hover { background: #ececea; }
+.ee-keypad-btn:active { background: #dcdcd8; }
+.ee-keypad-btn:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.ee-keypad-status {
+  width: 68px;
+  text-align: center;
+  color: #555;
+  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .ee-shake { animation: ee-shake 420ms ease-in-out; }
 @keyframes ee-shake {
   0%, 100% { transform: translateX(0); }
@@ -1495,7 +1554,7 @@ svg.icon {
   .ee-scanline, .ee-auth, .ee-ring, .ee-sparkle,
   .ee-year, .ee-achievement,
   .ee-threat-line, .ee-threat-dot, .ee-threat-block, .ee-threatcount { display: none !important; }
-  .ee-layer, .ee-hud, .ee-matrix { display: none !important; }
+  .ee-layer, .ee-hud, .ee-matrix, .ee-shade, .ee-keypad { display: none !important; }
   .ee-redacted { background: transparent !important; color: #000 !important; }
   .ee-mark, .ee-hint, .ee-shake { animation: none !important; background-image: none !important; outline: 0 !important; }
   .ee-stampable { border-bottom: 0 !important; cursor: default !important; }
